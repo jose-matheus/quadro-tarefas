@@ -1,0 +1,14 @@
+{
+  "name": "quadro-tarefas",
+  "version": "1.0.0",
+  "description": "Quadro de tarefas estilo Kanban em HTML, CSS e JavaScript puro",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/",
+    "start": "npx --yes serve ."
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

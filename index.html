@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quadro de Tarefas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <h1>Quadro de Tarefas</h1>
+    <div class="resumo" id="resumo" aria-live="polite"></div>
+    <div class="acoes-topo">
+      <button type="button" id="desfazer" title="Desfazer (Ctrl+Z)" disabled>Desfazer</button>
+      <button type="button" id="exportar">Exportar</button>
+      <label class="botao">Importar<input type="file" id="importar" accept="application/json" hidden></label>
+      <button type="button" id="tema" aria-label="Alternar tema claro/escuro">Tema</button>
+    </div>
+  </header>
+
+  <section class="barra">
+    <form id="nova" class="nova" autocomplete="off">
+      <input name="titulo" placeholder="Nova tarefa…" maxlength="120" required aria-label="Título">
+      <select name="prioridade" aria-label="Prioridade">
+        <option value="baixa">Baixa</option>
+        <option value="media" selected>Média</option>
+        <option value="alta">Alta</option>
+      </select>
+      <input name="prazo" type="date" aria-label="Prazo">
+      <input name="etiquetas" placeholder="etiquetas, separadas por vírgula" aria-label="Etiquetas">
+      <button type="submit">Adicionar</button>
+    </form>
+    <div class="filtros">
+      <input type="search" id="busca" placeholder="Buscar…" aria-label="Buscar">
+      <select id="filtro-prioridade" aria-label="Filtrar por prioridade">
+        <option value="">Todas as prioridades</option>
+        <option value="alta">Alta</option>
+        <option value="media">Média</option>
+        <option value="baixa">Baixa</option>
+      </select>
+      <select id="filtro-etiqueta" aria-label="Filtrar por etiqueta"></select>
+    </div>
+  </section>
+
+  <p class="aviso" id="aviso" role="alert" hidden></p>
+
+  <main class="quadro" id="quadro"></main>
+
+  <dialog id="editor">
+    <form method="dialog" id="form-editor">
+      <h2>Editar tarefa</h2>
+      <label>Título <input name="titulo" maxlength="120" required></label>
+      <label>Descrição <textarea name="descricao" rows="4"></textarea></label>
+      <label>Prioridade
+        <select name="prioridade">
+          <option value="baixa">Baixa</option>
+          <option value="media">Média</option>
+          <option value="alta">Alta</option>
+        </select>
+      </label>
+      <label>Prazo <input name="prazo" type="date"></label>
+      <label>Etiquetas <input name="etiquetas"></label>
+      <menu>
+        <button value="excluir" class="perigo" formnovalidate>Excluir</button>
+        <button value="cancelar" formnovalidate>Cancelar</button>
+        <button value="salvar" class="principal">Salvar</button>
+      </menu>
+    </form>
+  </dialog>
+</body>
+</html>
