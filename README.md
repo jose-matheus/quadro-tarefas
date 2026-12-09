@@ -3,6 +3,8 @@
 Quadro estilo **Kanban** feito em HTML, CSS e JavaScript puro (sem framework e sem dependências).
 Funciona no navegador e guarda os dados no próprio aparelho.
 
+**Acesse:** https://jose-matheus.github.io/quadro-tarefas/
+
 ## Funcionalidades
 
 - Três colunas: A fazer, Fazendo e Feito. Os cartões mudam de coluna arrastando ou pelo teclado (setas ← →).
